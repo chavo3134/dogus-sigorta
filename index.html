@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doğuş Sigorta | Payas Hatay</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,Arial,sans-serif;
+  background:#f4f7fb;
+  color:#13233a;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+.container{width:min(1180px,92%);margin:auto}
+
+header{
+  position:fixed;top:0;left:0;width:100%;z-index:999;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(16px);
+  box-shadow:0 10px 35px rgba(0,0,0,.08);
+}
+.nav{
+  height:82px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo-area{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.logo-area img{
+  width:72px;
+  height:auto;
+  object-fit:contain;
+}
+.logo-area strong{
+  display:block;
+  font-size:23px;
+  color:#102b55;
+  letter-spacing:.5px;
+}
+.logo-area span{
+  display:block;
+  font-size:12px;
+  color:#69788e;
+  letter-spacing:2.8px;
+  margin-top:3px;
+}
+.menu{
+  display:flex;
+  gap:24px;
+  font-weight:700;
+  color:#25364e;
+}
+.menu a:hover{color:#1c65b7}
+
+.hero{
+  min-height:100vh;
+  padding:140px 0 80px;
+  background:
+    linear-gradient(120deg,rgba(9,35,76,.96),rgba(11,48,91,.93)),
+    url("https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1600&q=80");
+  background-size:cover;
+  background-position:center;
+  color:white;
+  display:flex;
+  align-items:center;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:70px;
+  align-items:center;
+}
+.badge{
+  display:inline-flex;
+  padding:11px 18px;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.10);
+  border-radius:999px;
+  color:#dceaff;
+  font-weight:700;
+  margin-bottom:24px;
+}
+h1{
+  font-size:clamp(42px,6vw,78px);
+  line-height:1.04;
+  letter-spacing:-1.8px;
+  margin-bottom:26px;
+}
+h1 span{color:#9cc7ff}
+.hero-text{
+  font-size:18px;
+  line-height:1.9;
+  color:#d8e5f7;
+  max-width:650px;
+  margin-bottom:34px;
+}
+.buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.btn{
+  padding:16px 24px;
+  border-radius:13px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition:.3s;
+}
+.btn.dark{
+  background:white;
+  color:#0b2a52;
+}
+.btn.wp{
+  background:#25d366;
+  color:white;
+}
+.btn:hover{transform:translateY(-4px)}
+
+.hero-panel{
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.17);
+  border-radius:34px;
+  padding:38px;
+  box-shadow:0 35px 90px rgba(0,0,0,.28);
+  backdrop-filter:blur(18px);
+}
+.panel-title{
+  font-size:30px;
+  margin-bottom:14px;
+}
+.panel-text{
+  color:#d6e5fa;
+  line-height:1.8;
+  margin-bottom:28px;
+}
+.stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.stat{
+  padding:20px;
+  border-radius:20px;
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.14);
+}
+.stat strong{
+  display:block;
+  font-size:24px;
+  margin-bottom:5px;
+}
+.stat span{color:#d1def0;font-size:14px}
+
+section{padding:95px 0}
+.section-title{
+  text-align:center;
+  margin-bottom:50px;
+}
+.section-title h2{
+  font-size:42px;
+  color:#102b55;
+  margin-bottom:13px;
+}
+.section-title p{
+  color:#5e6f86;
+  font-size:17px;
+}
+
+.services{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:26px;
+}
+.card{
+  background:white;
+  border-radius:26px;
+  padding:32px;
+  min-height:345px;
+  border:1px solid #e6edf6;
+  box-shadow:0 18px 50px rgba(10,34,66,.08);
+  transition:.35s;
+  opacity:0;
+}
+.card.left{transform:translateX(-70px)}
+.card.right{transform:translateX(70px)}
+.card.show{
+  opacity:1;
+  transform:translateX(0);
+}
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 28px 70px rgba(10,34,66,.14);
+}
+.icon{
+  width:58px;
+  height:58px;
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#edf5ff;
+  color:#154d91;
+  font-size:27px;
+  margin-bottom:21px;
+}
+.card h3{
+  color:#102b55;
+  font-size:23px;
+  margin-bottom:14px;
+}
+.card p{
+  color:#596b82;
+  line-height:1.75;
+  margin-bottom:24px;
+}
+.price-btn{
+  display:inline-flex;
+  padding:13px 19px;
+  border-radius:12px;
+  background:#102b55;
+  color:white;
+  font-weight:800;
+}
+
+.about{
+  background:#ffffff;
+}
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:45px;
+  align-items:center;
+}
+.about-box{
+  background:#102b55;
+  color:white;
+  border-radius:34px;
+  padding:42px;
+  box-shadow:0 30px 80px rgba(16,43,85,.24);
+}
+.about-box h2{
+  font-size:38px;
+  margin-bottom:18px;
+}
+.about-box p{
+  color:#d9e6f7;
+  line-height:1.85;
+}
+.info-list{
+  display:grid;
+  gap:18px;
+}
+.info-item{
+  background:#f7faff;
+  border:1px solid #e3ebf5;
+  border-radius:22px;
+  padding:23px;
+}
+.info-item strong{
+  color:#102b55;
+  display:block;
+  margin-bottom:8px;
+  font-size:19px;
+}
+.info-item span{
+  color:#5a6b82;
+  line-height:1.65;
+}
+
+.map-card{
+  border-radius:30px;
+  overflow:hidden;
+  background:white;
+  box-shadow:0 25px 70px rgba(10,34,66,.13);
+}
+iframe{
+  width:100%;
+  height:420px;
+  border:0;
+  display:block;
+}
+.address{
+  padding:25px;
+  font-weight:700;
+  color:#263a55;
+  line-height:1.7;
+}
+
+footer{
+  background:#07182d;
+  color:white;
+  padding:45px 0;
+  text-align:center;
+}
+footer img{
+  width:78px;
+  margin-bottom:15px;
+}
+footer p{color:#bfcee2;margin-top:8px}
+
+.wp-float{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  z-index:9999;
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  background:#25d366;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+  font-weight:900;
+  box-shadow:0 15px 35px rgba(37,211,102,.45);
+}
+
+@media(max-width:920px){
+  .menu{display:none}
+  .hero-grid,.about-grid{grid-template-columns:1fr}
+  .services{grid-template-columns:1fr 1fr}
+  .hero{padding-top:120px}
+}
+@media(max-width:620px){
+  .services{grid-template-columns:1fr}
+  .hero-panel{padding:28px}
+  .stats{grid-template-columns:1fr}
+  .logo-area img{width:62px}
+  .logo-area strong{font-size:18px}
+  h1{font-size:42px}
+  .section-title h2{font-size:33px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo-area">
+      <img src="logo.png" alt="Doğuş Sigorta Logo">
+      <div>
+        <strong>DOĞUŞ SİGORTA</strong>
+        <span>GÜVENLE YARINLARA</span>
+      </div>
+    </a>
+
+    <nav class="menu">
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#hakkimizda">Kurumsal</a>
+      <a href="#konum">Konum</a>
+      <a target="_blank" href="https://wa.me/905011618900?text=Merhaba%20Do%C4%9Fu%C5%9F%20Sigorta%2C%20sigorta%20hizmetleriniz%20hakk%C4%B1nda%20bilgi%20almak%20ve%20fiyat%20teklifi%20istemek%20istiyorum.">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="badge">Payas / Hatay Sigorta Danışmanlığı</div>
+      <h1>Hayatınızı, aracınızı ve işinizi güvence altına alın.</h1>
+      <p class="hero-text">
+        Doğuş Sigorta; sağlık, tamamlayıcı sağlık, seyahat, araç, konut ve iş yeri sigortalarında
+        ihtiyaçlarınıza uygun poliçe seçeneklerini anlaşılır şekilde değerlendirir. Amacımız sadece poliçe sunmak değil,
+        doğru kapsamı seçmeniz için size güvenilir bir danışmanlık sağlamaktır.
+      </p>
+      <div class="buttons">
+        <a href="#hizmetler" class="btn dark">Sigorta Hizmetlerini İncele</a>
+        <a class="btn wp" target="_blank" href="https://wa.me/905011618900?text=Merhaba%20Do%C4%9Fu%C5%9F%20Sigorta%2C%20sigorta%20hizmetleriniz%20hakk%C4%B1nda%20bilgi%20almak%20ve%20fiyat%20teklifi%20istemek%20istiyorum.">WhatsApp’tan Fiyat Al</a>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <h2 class="panel-title">Kurumsal Sigorta Çözümleri</h2>
+      <p class="panel-text">
+        Bireysel ve kurumsal ihtiyaçlara göre hazırlanan sigorta seçenekleriyle,
+        olası risklere karşı daha planlı ve güvenli hareket etmenizi sağlıyoruz.
+      </p>
+
+      <div class="stats">
+        <div class="stat">
+          <strong>6+</strong>
+          <span>Sigorta hizmet alanı</span>
+        </div>
+        <div class="stat">
+          <strong>Hızlı</strong>
+          <span>WhatsApp teklif süreci</span>
+        </div>
+        <div class="stat">
+          <strong>Net</strong>
+          <span>Anlaşılır poliçe bilgisi</span>
+        </div>
+        <div class="stat">
+          <strong>Yerel</strong>
+          <span>Payas / Hatay hizmet</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hizmetler">
+  <div class="container">
+    <div class="section-title">
+      <h2>Sigorta Hizmetlerimiz</h2>
+      <p>Her sigorta türü için anlaşılır açıklama ve hızlı fiyat talebi.</p>
+    </div>
+
+    <div class="services">
+      <div class="card left">
+        <div class="icon">❤</div>
+        <h3>Sağlık Sigortası</h3>
+        <p>Sağlık sigortası, özel sağlık hizmetlerinden daha güvenli şekilde yararlanmanızı sağlar. Muayene, tetkik, tedavi ve hastane süreçlerinde bütçenizi korumaya yardımcı olur.</p>
+        <a class="price-btn" target="_blank" href="https://wa.me/905011618900?text=Merhaba%20Do%C4%9Fu%C5%9F%20Sigorta%2C%20sa%C4%9Fl%C4%B1k%20sigortas%C4%B1%20i%C3%A7in%20fiyat%20almak%20istiyorum.">Fiyat Al</a>
+      </div>
+
+      <div class="card right">
+        <div class="icon">＋</div>
+        <h3>Tamamlayıcı Sağlık Sigortası</h3>
+        <p>SGK anlaşmalı özel hastanelerde oluşabilecek fark ücretlerini azaltmaya yardımcı olan ekonomik bir çözümdür. Özel hastane hizmetlerinden daha ulaşılabilir şekilde faydalanmak isteyenler için uygundur.</p>
+        <a class="price-btn" target="_blank" href="https://wa.me/905011618900?text=Merhaba%20Do%C4%9Fu%C5%9F%20Sigorta%2C%20tamamlay%C4%B1c%C4%B1%20sa%C4%9Fl%C4%B1k%20sigortas%C4%B1%20i%C3%A7in%20fiyat%20almak%20istiyorum.">Fiyat Al</a>
+      </div>
+
+      <div class="card left">
+        <div class="icon">✈</div>
+        <h3>Seyahat Sigortası</h3>
+        <p>Yurt içi ve yurt dışı seyahatlerde sağlık sorunları, kaza, bagaj kaybı ve beklenmedik durumlara karşı güvence sağlar. Özellikle vize süreçleri ve güvenli yolculuk planları için önemlidir.</p>
+        <a class="price-btn" target="_blank" href="https://wa.me/905011618900?text=Merhaba%20Do%C4%9Fu%C5%9F%20Sigorta%2C%20seyahat%20sigortas%C4%B1%20i%C3%A7in%20fiyat%20almak%20istiyorum.">Fiyat Al</a>
+      </div>
+
+      <div class="card right">
+        <div class="icon">🚗</div>
+        <h3>Araç Sigortası</h3>
+        <p>Araç sigortası; trafik sigortası ve kasko seçenekleriyle aracınızı kazalara, hasarlara ve yasal sorumluluklara karşı korur. Aracınız için en uygun kapsam birlikte değerlendirilir.</p>
+        <a class="price-btn" target="_blank" href="https://wa.me/905011618900?text=Merhaba%20Do%C4%9Fu%C5%9F%20Sigorta%2C%20ara%C3%A7%20sigortas%C4%B1%20i%C3%A7in%20fiyat%20almak%20istiyorum.">Fiyat Al</a>
+      </div>
+
+      <div class="card left">
+        <div class="icon">🏠</div>
+        <h3>Konut Sigortası</h3>
+        <p>Konut sigortası evinizi yangın, su baskını, hırsızlık ve doğal afet gibi risklere karşı güvence altına alır. Ev sahipleri ve kiracılar için yaşam alanını koruyan önemli bir poliçe türüdür.</p>
+        <a class="price-btn" target="_blank" href="https://wa.me/905011618900?text=Merhaba%20Do%C4%9Fu%C5%9F%20Sigorta%2C%20konut%20sigortas%C4%B1%20i%C3%A7in%20fiyat%20almak%20istiyorum.">Fiyat Al</a>
+      </div>
+
+      <div class="card right">
+        <div class="icon">🏢</div>
+        <h3>İş Yeri Sigortası</h3>
+        <p>İş yeri sigortası, işletmenizin demirbaşlarını, cihazlarını ve faaliyet alanını çeşitli risklere karşı korumaya yardımcı olur. İşletmenin sürekliliği için güçlü bir güvence sağlar.</p>
+        <a class="price-btn" target="_blank" href="https://wa.me/905011618900?text=Merhaba%20Do%C4%9Fu%C5%9F%20Sigorta%2C%20i%C5%9F%20yeri%20sigortas%C4%B1%20i%C3%A7in%20fiyat%20almak%20istiyorum.">Fiyat Al</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hakkimizda" class="about">
+  <div class="container about-grid">
+    <div class="about-box">
+      <h2>Doğuş Sigorta ile doğru poliçeyi seçin.</h2>
+      <p>
+        Sigorta yaptırırken önemli olan sadece fiyat değil, kapsamın gerçekten ihtiyaca uygun olmasıdır.
+        Doğuş Sigorta olarak poliçe seçeneklerini sade, açık ve anlaşılır şekilde değerlendiriyor;
+        size güven veren çözümler sunuyoruz.
+      </p>
+    </div>
+
+    <div class="info-list">
+      <div class="info-item">
+        <strong>Kurumsal Yaklaşım</strong>
+        <span>Her müşteri için ihtiyaca uygun, açıklayıcı ve güven veren bir hizmet anlayışı sunulur.</span>
+      </div>
+      <div class="info-item">
+        <strong>Hızlı Teklif Süreci</strong>
+        <span>WhatsApp üzerinden sigorta türünü belirterek hızlı şekilde fiyat talebi oluşturabilirsiniz.</span>
+      </div>
+      <div class="info-item">
+        <strong>Yerel Hizmet</strong>
+        <span>Payas / Hatay bölgesinde bireysel ve kurumsal sigorta danışmanlığı sağlanır.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="konum">
+  <div class="container">
+    <div class="section-title">
+      <h2>Konumumuz</h2>
+      <p>Doğuş Sigorta’ya harita üzerinden kolayca ulaşabilirsiniz.</p>
+    </div>
+
+    <div class="map-card">
+      <iframe src="https://www.google.com/maps?q=K%C3%BCrt%C3%BCl%20Mah.%20Serin%20Sokak%20No%3A13%2FA%20Payas%20Hatay%20Turkey&output=embed" loading="lazy"></iframe>
+      <div class="address">
+        Adres: Kürtül Mah. Serin Sokak No:13/A Payas, Hatay, Türkiye<br>
+        Telefon / WhatsApp: 0501 161 89 00
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <img src="logo.png" alt="Doğuş Sigorta">
+  <h3>DOĞUŞ SİGORTA</h3>
+  <p>Güvenle yarınlara.</p>
+</footer>
+
+<a class="wp-float" target="_blank" href="https://wa.me/905011618900?text=Merhaba%20Do%C4%9Fu%C5%9F%20Sigorta%2C%20sigorta%20hizmetleriniz%20hakk%C4%B1nda%20bilgi%20almak%20ve%20fiyat%20teklifi%20istemek%20istiyorum.">☎</a>
+
+<script>
+const cards=document.querySelectorAll(".card");
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting)e.target.classList.add("show");
+  });
+},{threshold:.15});
+cards.forEach(c=>obs.observe(c));
+</script>
+
+</body>
+</html>
